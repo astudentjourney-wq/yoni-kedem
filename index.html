@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יהונתן יוני קדם · למידה והטמעת AI</title>
+<meta name="description" content="יהונתן יוני קדם: בונה תוכניות למידה והטמעה של AI בארגונים, מבוססות נתונים ונמדדות ב-KPIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1f17);
+  --ink:light-dark(#10241a,#eef5ef);
+  --muted:light-dark(#4d6156,#a9bfb1);
+  --green:light-dark(#135c3c,#0f3d29);
+  --green2:light-dark(#1d7a51,#1a5c3e);
+  --leaf:light-dark(#e7f2eb,#123024);
+  --yellow:#ffd23f;
+  --yellow-d:#e0ad00;
+  --card:light-dark(#ffffff,#123024);
+  --line:light-dark(#dbe7df,#21473a);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+
+/* ניווט */
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font-family:Rubik,sans-serif;font-size:18px;margin-inline-end:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.9;padding:10px 2px}
+nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:6px}
+nav .li{background:var(--yellow);color:#10241a;border-radius:99px;padding:9px 18px;font-weight:700;opacity:1}
+
+/* פתיחה */
+.hero{background:var(--green);color:#fff;padding-top:clamp(28px,4vw,56px);position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--yellow)}
+.who span{font-size:15px;line-height:1.35;opacity:.92}
+.who strong{display:block;font-size:18px;font-family:Rubik,sans-serif}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.5px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:18px 0 26px;opacity:.95}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yellow);color:#10241a;box-shadow:0 6px 0 var(--yellow-d)}
+.btn.o{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn svg{width:20px;height:20px}
+.plate{width:100%;max-width:560px;justify-self:center;display:block}
+.float{animation:fl 5s ease-in-out infinite}
+.f2{animation-delay:-1.3s}.f3{animation-delay:-2.6s}.f4{animation-delay:-3.7s}.f5{animation-delay:-.6s}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.steam{animation:st 4s ease-in-out infinite;opacity:.5}
+@keyframes st{50%{transform:translateY(-6px);opacity:.15}}
+
+/* מספרים */
+.stats{background:var(--green2);color:#fff;padding-block:22px}
+.stats .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats div{border-inline-start:3px solid var(--yellow);padding-inline-start:14px}
+.stats b{display:block;font-family:Rubik,sans-serif;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.stats span{font-size:14.5px;opacity:.9}
+
+/* כותרות קטע */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(30px,3.6vw,44px)}
+.sh p{max-width:34em;color:var(--muted);margin:0}
+
+/* מתכון */
+.recipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{background:var(--leaf);border-radius:22px;padding:24px;position:relative;transform:perspective(900px) rotateX(0);transition:transform .35s,box-shadow .35s}
+.step:hover{transform:perspective(900px) rotateX(4deg) translateY(-4px);box-shadow:0 18px 30px -18px rgba(19,92,60,.45)}
+.step .ic{width:52px;height:52px;border-radius:16px;background:var(--green);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 5px 0 #0b3a25}
+.step .ic svg{width:28px;height:28px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+
+
+/* מחזור התוכנית */
+.cycle{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:22px;align-items:stretch}
+.stages{display:grid;gap:10px;counter-reset:st}
+.stg{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:var(--leaf);border-radius:18px;padding:14px 16px;position:relative;overflow:hidden;transition:transform .25s,background .25s}
+.stg:hover{transform:translateX(-4px)}
+.stg .no{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;font:800 18px Rubik,sans-serif;color:var(--green2);box-shadow:0 4px 0 var(--line)}
+.stg b{display:block;font:700 19px/1.2 Rubik,Heebo,sans-serif}
+.stg small{display:block;font-size:14px;color:var(--muted)}
+.stg .tm{position:absolute;bottom:0;inset-inline-start:0;height:3px;width:0;background:var(--yellow)}
+.stg.on{background:var(--green);color:#fff}
+.stg.on small{color:rgba(255,255,255,.85)}
+.stg.on .no{background:var(--yellow);color:#10241a;box-shadow:0 4px 0 var(--yellow-d)}
+.stg.on .tm{animation:tm 7s linear forwards}
+.cycle.paused .stg.on .tm{animation:none;width:0}
+@keyframes tm{to{width:100%}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.4vw,30px);box-shadow:0 22px 40px -30px rgba(16,36,26,.5);display:flex;flex-direction:column;gap:14px;transform:perspective(1100px) rotateY(-2deg);transform-origin:right center}
+.panel .lab{font-size:13.5px;font-weight:700;color:var(--green2);letter-spacing:.3px}
+:root[data-theme=dark] .panel .lab{color:var(--yellow)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .panel .lab{color:var(--yellow)}}
+.panel h3{font-size:clamp(22px,2.2vw,28px)}
+.panel p{margin:0;color:var(--muted)}
+.panel ul{margin:0;padding-inline-start:20px;display:grid;gap:5px;font-size:16px}
+.kp{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.kp span{font-size:13.5px;border-radius:99px;padding:4px 12px;background:var(--leaf);border:1px solid var(--line);direction:ltr;unicode-bidi:isolate}
+.kp span.he{direction:rtl}
+.kp em{font-style:normal;font-size:12.5px;color:var(--muted);align-self:center;margin-inline-end:4px}
+.panel .fade{animation:pin .45s ease both}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:900px){.cycle{grid-template-columns:minmax(0,1fr)}.panel{transform:none}}
+
+.dys{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--yellow);color:#10241a;border-radius:22px;padding:24px 28px}
+.dys svg{width:74px;height:74px}
+.dys h3{font-size:24px;margin-bottom:6px}
+.dys p{margin:0;font-size:16.5px}
+
+/* מקרי בוחן */
+.cases{background:var(--leaf)}
+.cg{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.case{background:var(--card);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(16,36,26,.35);transition:transform .3s}
+.case:hover{transform:translateY(-4px)}
+.case .k{font-size:14px;color:var(--green2);font-weight:700}
+:root[data-theme=dark] .case .k{color:var(--yellow)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .case .k{color:var(--yellow)}}
+.case h3{font-size:24px}
+.case p{margin:0;color:var(--muted);font-size:16px}
+.case ul{margin:4px 0 0;padding-inline-start:20px;font-size:15.5px;display:grid;gap:4px}
+.case.big{background:var(--green);color:#fff}
+.case.big p,.case.big ul{color:rgba(255,255,255,.9)}
+.case.big .k{color:var(--yellow)}
+.lv{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:10px}
+.lv div{display:flex;align-items:center;gap:10px;font-size:14px}
+.lv i{display:block;height:10px;border-radius:99px;background:var(--yellow)}
+.logos{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.logos span{border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:14px}
+.soon{margin-top:auto;font-size:14.5px;background:var(--leaf);border-radius:12px;padding:8px 12px}
+
+/* אנשים */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;position:relative}
+.path:before{content:"";position:absolute;top:13px;inset-inline:6%;height:3px;background:linear-gradient(90deg,var(--yellow),var(--green2))}
+.path div{position:relative;padding:36px 10px 0;text-align:center}
+.path div:before{content:"";position:absolute;top:4px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--bg);border:4px solid var(--green2)}
+.path div:last-child:before{background:var(--yellow);border-color:var(--yellow-d)}
+.path b{display:block;font-family:Rubik,sans-serif;font-size:18px}
+.path span{font-size:14.5px;color:var(--muted)}
+
+/* מה מקבלים + קשר */
+.give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.gl{display:grid;gap:12px}
+.gl div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.gl svg{width:40px;height:40px}
+.gl b{display:block;font-size:18px}
+.gl span{color:var(--muted);font-size:16px}
+.contact{background:var(--green);color:#fff;border-radius:26px;padding:clamp(24px,3vw,40px);position:relative;overflow:hidden}
+.contact h2{font-size:clamp(28px,3vw,40px);margin-bottom:10px}
+.contact p{opacity:.92;margin:0 0 20px}
+.contact .row{display:grid;gap:10px}
+.contact .mail{font-size:15px;opacity:.9;margin-top:14px}
+.media{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.media a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;text-decoration:none;font-size:15px}
+.media a:hover{background:rgba(255,255,255,.18)}
+.media svg{width:22px;height:22px;flex:none}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 16px 32px}
+
+@media(max-width:900px){
+  .hero .in,.give{grid-template-columns:minmax(0,1fr)}
+  .plate{max-width:420px}
+  .recipe,.cg{grid-template-columns:minmax(0,1fr)}
+  .stats .in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav .opt{display:none}
+}
+@media(max-width:560px){
+  .path{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .path:before{display:none}
+  .dys{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <b>יוני קדם</b>
+  <a class="opt" href="#approach">הגישה שלי</a>
+  <a class="opt" href="#cases">מה בניתי</a>
+  <a class="opt" href="#contact">יצירת קשר</a>
+  <a class="li" href="https://www.linkedin.com/in/yoni-kedem" target="_blank" rel="noopener">LinkedIn</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="in">
+    <div>
+      <div class="who">
+        <img src="photo.jpg" alt="יהונתן יוני קדם">
+        <span><strong>יהונתן יוני קדם</strong>מפתח הדרכות ומרצה בתחום ה-AI</span>
+      </div>
+      <h1>למידה היא ארוחה. אני בונה לכל אחד את המנה שהכי קל לו לעכל.</h1>
+      <p class="lead">אני בונה תוכניות למידה והטמעה של AI שמתחילות בנתונים של הארגון ונמדדות ב-KPIs. בתוך התוכנית, כל עובד מקבל את המנה שמתאימה לו: הרצאה, סדנה, משחק או כלי AI. העובד מתחזק, והארגון רואה ערך.</p>
+      <div class="cta">
+        <a class="btn y" href="#contact">בואו נדבר</a>
+        <a class="btn o" href="#cases">מה בניתי עד היום</a>
+      </div>
+    </div>
+
+    <svg class="plate" viewBox="0 0 440 400" role="img" aria-label="צלחת עם מרכיבי למידה: הרצאה, סדנה, משחק, AI ותרגול">
+      <defs>
+        <radialGradient id="pl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe9e3"/></radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cdc1"/></linearGradient>
+        <linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc400"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae78"/><stop offset="1" stop-color="#17704a"/></linearGradient>
+      </defs>
+      <!-- צל השולחן -->
+      <ellipse cx="220" cy="318" rx="190" ry="44" fill="#0a3a25" opacity=".55"/>
+      <!-- צלחת -->
+      <ellipse cx="220" cy="290" rx="188" ry="70" fill="url(#rim)"/>
+      <ellipse cx="220" cy="284" rx="150" ry="50" fill="url(#pl)"/>
+      <ellipse cx="220" cy="288" rx="150" ry="50" fill="none" stroke="#c9d9cf" stroke-width="2"/>
+      <!-- מזלג וסכין -->
+      <rect x="18" y="190" width="10" height="120" rx="5" fill="#ffd23f" transform="rotate(-8 23 250)"/>
+      <path d="M8 186h30v26a15 15 0 0 1-30 0z" fill="#ffd23f" transform="rotate(-8 23 200)"/>
+      <rect x="410" y="180" width="11" height="130" rx="5" fill="#ffd23f" transform="rotate(8 415 245)"/>
+
+      <!-- הרצאה: מיקרופון -->
+      <g class="float">
+        <ellipse cx="128" cy="276" rx="34" ry="10" fill="#0a3a25" opacity=".18"/>
+        <rect x="120" y="214" width="16" height="56" rx="8" fill="#17704a"/>
+        <rect x="108" y="170" width="40" height="58" rx="20" fill="url(#yl)"/>
+        <rect x="114" y="176" width="10" height="44" rx="5" fill="#fff3c4" opacity=".7"/>
+        <path d="M100 206a28 28 0 0 0 56 0" fill="none" stroke="#17704a" stroke-width="5" stroke-linecap="round"/>
+        <text x="128" y="160" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-size="17" font-weight="700" fill="#fff">הרצאה</text>
+      </g>
+      <!-- משחק: קובייה -->
+      <g class="float f2">
+        <ellipse cx="226" cy="290" rx="38" ry="10" fill="#0a3a25" opacity=".18"/>
+        <path d="M190 236l36-18 36 18-36 18z" fill="#ffe27a"/>
+        <path d="M190 236v40l36 18v-40z" fill="#ffc400"/>
+        <path d="M262 236v40l-36 18v-40z" fill="#e0ad00"/>
+        <circle cx="226" cy="236" r="4" fill="#17704a"/>
+        <circle cx="203" cy="256" r="3.6" fill="#17704a"/><circle cx="213" cy="272" r="3.6" fill="#17704a"/>
+        <circle cx="240" cy="258" r="3.6" fill="#17704a"/><circle cx="250" cy="266" r="3.6" fill="#17704a"/><circle cx="244" cy="276" r="3.6" fill="#17704a"/>
+        <text x="226" y="206" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-size="17" font-weight="700" fill="#fff">משחק</text>
+      </g>
+      <!-- סדנה: עלה/ידיים כבועת שיחה -->
+      <g class="float f3">
+        <ellipse cx="320" cy="282" rx="34" ry="10" fill="#0a3a25" opacity=".18"/>
+        <path d="M290 214h60a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-34l-16 14v-14h-10a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z" fill="url(#gr)"/>
+        <circle cx="304" cy="241" r="5" fill="#fff"/><circle cx="320" cy="241" r="5" fill="#fff"/><circle cx="336" cy="241" r="5" fill="#fff"/>
+        <text x="320" y="200" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-size="17" font-weight="700" fill="#fff">סדנה</text>
+      </g>
+      <!-- AI: ניצוץ מעל -->
+      <g class="float f4">
+        <path d="M226 72c4 22 12 30 34 34-22 4-30 12-34 34-4-22-12-30-34-34 22-4 30-12 34-34z" fill="url(#yl)"/>
+        <path d="M268 54c2 9 5 12 14 14-9 2-12 5-14 14-2-9-5-12-14-14 9-2 12-5 14-14z" fill="#ffe27a"/>
+        <text x="226" y="164" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-size="17" font-weight="700" fill="#fff">AI</text>
+      </g>
+      <!-- תרגול: קערית -->
+      <g class="float f5">
+        <ellipse cx="170" cy="322" rx="30" ry="7" fill="#0a3a25" opacity=".15"/>
+        <path d="M140 300h60a30 22 0 0 1-60 0z" fill="#17704a"/>
+        <ellipse cx="170" cy="300" rx="30" ry="8" fill="#3fae78"/>
+        <ellipse cx="170" cy="299" rx="22" ry="5" fill="#ffd23f"/>
+        <text x="96" y="346" text-anchor="middle" font-family="Rubik,Heebo,sans-serif" font-size="15" font-weight="700" fill="#fff">תרגול</text>
+        <path d="M114 340 l26 -18" stroke="#fff" stroke-width="2" opacity=".7"/>
+      </g>
+      <!-- אדים -->
+      <g class="steam" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M300 150c-8-10 8-16 0-28"/><path d="M150 120c-8-10 8-16 0-28"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="stats"><div class="in">
+  <div><b>מאות</b><span>הרצאות שהעברתי</span></div>
+  <div><b>עשרות</b><span>הדרכות מותאמות שפיתחתי</span></div>
+  <div><b>מהמנכ"ל ועד השטח</b><span>עבדתי עם כל דרגות הארגון</span></div>
+  <div><b>Copilot ו-M365</b><span>והאקוסיסטם של כלי AI</span></div>
+</div></section>
+
+<section class="band" id="approach"><div class="in">
+  <div class="sh">
+    <h2>איך אני בונה תוכנית AI לארגון</h2>
+    <p>הדרכת AI טובה לא מתחילה מהכלי. היא מתחילה בנתונים של הארגון, ממשיכה למה שמשתנה בחוץ, ונגמרת בערך שאפשר למדוד.</p>
+  </div>
+  <div class="cycle" id="cycle">
+    <div class="stages" role="tablist" aria-label="שלבי התוכנית">
+      <button class="stg on" role="tab" data-i="0"><span class="no">1</span><span><b>אבחון מתוך הנתונים</b><small>מה קורה היום בארגון</small></span><i class="tm"></i></button>
+      <button class="stg" role="tab" data-i="1"><span class="no">2</span><span><b>מיפוי ערך ועלות</b><small>איפה AI שווה את ההשקעה</small></span><i class="tm"></i></button>
+      <button class="stg" role="tab" data-i="2"><span class="no">3</span><span><b>מסלולי למידה</b><small>המנה המותאמת לכל עובד</small></span><i class="tm"></i></button>
+      <button class="stg" role="tab" data-i="3"><span class="no">4</span><span><b>מדידה ושיפור</b><small>KPIs, ואז הסבב הבא</small></span><i class="tm"></i></button>
+    </div>
+    <article class="panel" id="panel" role="tabpanel" aria-live="polite"></article>
+  </div>
+<script>
+(()=>{
+const D=[
+ {l:'שלב 1 · DISCOVER',h:'מתחילים במה שהארגון כבר יודע על עצמו',p:'לפני שבונים הדרכה, אני קורא את הנתונים הפנימיים ויושב עם כל הדרגות, מסמנכ"לים ועד אנשים בשטח.',u:['ניצול רישיונות ודפוסי שימוש בכלים הקיימים','תהליכים שחוזרים על עצמם ושורפים שעות','פערי מיומנויות לפי תפקיד, מחלקה ורמה'],k:['License utilization','Usage analytics','Skills gap']},
+ {l:'שלב 2 · PRIORITIZE',h:'מצליבים את הפנים עם מה שמשתנה בחוץ',p:'מודלים, יכולות ועלויות משתנים כל חודש. אני מתעדף שימושים לפי הערך העסקי מול העלות, ובוחר לכל משימה את הכלי והמודל שמתאימים לה.',u:['ערך מול עלות לכל use case: שעות, איכות, סיכון','כלכלת טוקנים: לא כל משימה צריכה את המודל היקר','עמידה ביעדי הוצאות, באבטחת מידע ובמדיניות הארגון'],k:['ROI','Token economics','Spend targets']},
+ {l:'שלב 3 · DESIGN & DELIVER',h:'כל עובד מקבל את המנה שמתאימה לו',p:'אותה מטרה, דרכים שונות להגיע אליה. התוכנית בנויה במסלולים לפי תפקיד ורמה, ונשענת על הקבצים והתהליכים האמיתיים של כל מחלקה.',u:['הרצאות להנהלה, סדנאות hands-on לצוותים','גמיפיקציה ותרגול על משימות אמיתיות','אוטומציות ושגרירי AI שממשיכים את ההטמעה בשטח'],k:['Role-based paths','Hands-on','AI champions']},
+ {l:'שלב 4 · MEASURE',h:'מודדים, לומדים ומשפרים',p:'תוכנית בלי מדדים היא אירוע חד-פעמי. אני מגדיר KPIs מראש, עוקב אחריהם ומעדכן את התוכן לסבב הבא.',u:['שיעור אימוץ ומשתמשים פעילים לאורך זמן','שעות עבודה שנחסכו ואיכות התוצרים','עלות למשתמש מול הערך שהוא מייצר'],k:['Adoption rate','Active users','Time saved','Cost per user']}
+];
+const box=document.getElementById('cycle'),pn=document.getElementById('panel'),bt=[...box.querySelectorAll('.stg')];
+let i=0,t=null;
+function show(n){i=n;bt.forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-selected',j===n)});const d=D[n];
+ pn.innerHTML=`<div class="fade"><div class="lab">${d.l}</div><h3 style="margin:6px 0 10px">${d.h}</h3><p>${d.p}</p></div><ul class="fade">${d.u.map(x=>`<li>${x}</li>`).join('')}</ul><div class="kp fade"><em>מה מודדים:</em>${d.k.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ const tm=bt[n].querySelector('.tm');tm.style.animation='none';tm.offsetWidth;tm.style.animation='';}
+function auto(){clearInterval(t);t=setInterval(()=>show((i+1)%D.length),7000)}
+bt.forEach((b,j)=>b.addEventListener('click',()=>{show(j);clearInterval(t);box.classList.add('paused')}));
+show(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)auto();else box.classList.add('paused');
+})();
+</script>
+
+  <div class="dys">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#135c3c"/>
+      <path d="M22 44c0-12 8-20 18-20s18 8 18 20" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M30 52h20M34 60h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="40" cy="22" r="4" fill="#ffd23f"/>
+    </svg>
+    <div>
+      <h3>הדיסלקציה שלי היא הכלי המקצועי הכי חזק שלי</h3>
+      <p>כמי שלמד בדרך אחרת, עברתי בעצמי את הקושי ללמוד. משם למדתי לפרק מידע לחלקים קטנים ולהנגיש אותו כך שכל אחד יבין, גם מי שבדרך כלל מתקשה.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cases" id="cases"><div class="in">
+  <div class="sh">
+    <h2>מה בניתי</h2>
+    <p>שלוש דוגמאות לאותה גישה, בשלושה עולמות שונים.</p>
+  </div>
+  <div class="cg">
+    <article class="case big">
+      <span class="k">מאוחדת · דרך נס טכנולוגיות · 2025 – היום</span>
+      <h3>בניתי מאפס את תפקיד הטמעת ה-AI בארגון</h3>
+      <p>אחראי על כל פיתוח ההדרכה וההטמעה של AI בקרב עובדי מאוחדת, בדגש על Copilot וכל האקוסיסטם של Microsoft 365. הטכנולוגיה משתנה כל חודש, ואני משנה איתה את התוכן.</p>
+      <ul>
+        <li>עובר בין המחלקות ובונה לכל אחת הדרכה על הקבצים והתהליכים שלה.</li>
+        <li>בונה אוטומציות לפעולות חוזרות, שחוסכות לעובדים עשרות שעות עבודה.</li>
+      </ul>
+      <div class="lv">
+        <div><i style="width:34%"></i>מנכ"ל והנהלה בכירה</div>
+        <div><i style="width:62%"></i>כל מנהלי חטיבת הכספים</div>
+        <div><i style="width:100%"></i>מחלקות וצוותים שלמים</div>
+      </div>
+    </article>
+    <article class="case">
+      <span class="k">Reflectify · מרצה קבוע</span>
+      <h3>מתרגם AI לשפה של אנשים</h3>
+      <p>הרצאות והשתלמויות AI בארגונים הגדולים במשק, לקהלים לא טכניים, עם דגש על מה עושים עם זה מחר בבוקר בעבודה.</p>
+      <div class="logos"><span>חברת החשמל</span><span>בזק</span><span>כללית</span><span>ההסתדרות</span><span>ביטוח לאומי</span></div>
+    </article>
+    <article class="case">
+      <span class="k">JornY · מייסד</span>
+      <h3>כלי AI שעוזרים לילדים ללמוד בדרך שלהם</h3>
+      <p>החברה שלי בונה כלים לילדים עם לקויות למידה: משחקים, התאמה אישית והבנה של איך מי שמתקשה יכול לפעמים להבין מהר יותר.</p>
+      <div class="soon">בדרך: משחק ללימוד מושגים בעולם ה-AI.</div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="sh">
+    <h2>תמיד עבדתי עם אנשים</h2>
+    <p>את הצד הטכנולוגי בניתי לבד מאפס, ולכן אני מבין טוב את מי שמתחיל.</p>
+  </div>
+  <div class="path">
+    <div><b>מאמן כושר</b><span>2017 – 2025</span></div>
+    <div><b>מנהל מרכז יזמות</b><span>יוניסטרים, באר שבע · 2023 – 2025</span></div>
+    <div><b>מרצה AI</b><span>Reflectify · 2025 – היום</span></div>
+    <div><b>מפתח הדרכות ומרצה</b><span>מאוחדת · 2025 – היום</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact" style="padding-top:0"><div class="in give">
+  <div class="gl">
+    <h2 style="font-size:clamp(28px,3vw,40px);margin-bottom:6px">מה אני מביא אליכם</h2>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><circle cx="20" cy="16" r="5" fill="#135c3c"/><path d="M10 30c2-6 6-8 10-8s8 2 10 8" fill="#135c3c"/></svg>
+      <p style="margin:0"><b>חיבור אמיתי לאנשים</b><span>מבין מהר מה הצרכים והקשיים של כל עובד, ומדבר איתו בגובה העיניים.</span></p></div>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><path d="M12 24l6-6 4 4 7-8" fill="none" stroke="#135c3c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p style="margin:0"><b>חשיבה עסקית</b><span>תוכנית שנמדדת ב-KPIs, עומדת ביעדי ההוצאות ומבינה את כלכלת הטוקנים. AI רק איפה שהוא באמת מחזיר ערך.</span></p></div>
+    <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><rect x="12" y="12" width="16" height="16" rx="3" fill="none" stroke="#135c3c" stroke-width="3.4"/><path d="M17 20h6M20 17v6" stroke="#135c3c" stroke-width="3.4" stroke-linecap="round"/></svg>
+      <p style="margin:0"><b>תוכן שנבנה מהר ונשאר עדכני</b><span>מחקר, פיתוח, מצגות, תרגולים וכלים, מקצה לקצה.</span></p></div>
+  </div>
+  <div class="contact">
+    <h2>בואו נדבר</h2>
+    <p>מחפשים מישהו שיוביל אצלכם הדרכה והטמעת AI? אשמח להכיר.</p>
+    <div class="cta">
+      <a class="btn y" href="https://www.linkedin.com/in/yoni-kedem" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg>לפרופיל בלינקדאין</a>
+      <a class="btn o" href="mailto:yoni.keedem@gmail.com">שליחת מייל</a>
+    </div>
+    <div class="mail">yoni.keedem@gmail.com</div>
+    <div class="media">
+      <a href="https://www.mako.co.il/home-family-kids/Article-cb0e580af519e91026.htm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>כתבה במאקו: הכנס של אגודת ניצן</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>יהונתן יוני קדם · למידה והטמעת AI בארגונים</footer>
+
+</body>
+</html>
