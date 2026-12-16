@@ -163,6 +163,20 @@ nav .li{background:var(--yellow);color:#10241a;border-radius:99px;padding:9px 18
 .cred span{color:var(--muted);font-size:15.5px}
 @media(max-width:900px){.people{grid-template-columns:minmax(0,1fr)}}
 
+/* לניסיון אין תחליף */
+.xp{background:var(--yellow);color:#10241a}
+.xp .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.xpk{display:inline-block;background:#135c3c;color:#ffd23f;font:700 15px Rubik,Heebo,sans-serif;border-radius:99px;padding:5px 16px;margin-bottom:16px}
+.xpq h2{font-size:clamp(26px,3vw,38px);line-height:1.2;margin-bottom:16px}
+.xpq p{margin:0;font-size:18px;max-width:34em}
+.xps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:x}
+.xps li{counter-increment:x;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:center;background:rgba(255,255,255,.55);border-radius:16px;padding:12px 16px;transition:transform .3s}
+.xps li:hover{transform:translateX(-5px)}
+.xps li:before{content:counter(x);grid-row:span 2;width:44px;height:44px;border-radius:14px;background:#135c3c;color:#ffd23f;display:grid;place-items:center;font:800 18px Rubik,sans-serif}
+.xps b{font:700 19px/1.2 Rubik,Heebo,sans-serif}
+.xps span{font-size:15px;color:#3b4a40}
+@media(max-width:900px){.xp .in{grid-template-columns:minmax(0,1fr)}}
+
 /* מה מקבלים + קשר */
 .give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .gl{display:grid;gap:12px}
@@ -394,10 +408,28 @@ show(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)auto();else bo
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><path d="M20 9l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L20 25.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#135c3c"/></svg>
       <div><b>בוגר LEADERS</b><span>תוכנית המצטיינים ליזמות ומנהיגות של אוניברסיטת בן-גוריון.</span></div>
     </div>
+    <div class="cred">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><rect x="11" y="11" width="18" height="14" rx="2.5" fill="none" stroke="#135c3c" stroke-width="2.6"/><path d="M15 16h10M15 20h6" stroke="#135c3c" stroke-width="2.4" stroke-linecap="round"/><path d="M17 25l-2 5h10l-2-5" fill="#135c3c"/></svg>
+      <div><b>Instructional Designer מוסמך</b><span>הסמכה בפיתוח הדרכה מאוניברסיטת אילינוי: ניתוח צרכים, תכנון, פיתוח והערכה.</span></div>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="contact" style="padding-top:0"><div class="in give">
+<section class="band xp"><div class="in">
+  <div class="xpq">
+    <span class="xpk">לניסיון אין תחליף</span>
+    <h2>הקמתי את התפקיד הזה מאפס, וכל העבודה שלי היא ללמד אנשים לעבוד עם כלי ה-AI החדשים.</h2>
+    <p>מהתחקור של הצורך, דרך בניית הפתרון, ועד הרגע שהעובד משתמש בו בעבודה היומיומית שלו. אני יודע איפה עובדים נתקעים, אילו כלים באמת נכנסים לשגרה ואילו נשארים על המדף. את הידע הזה אי אפשר ללמוד בקורס. צוברים אותו רק בשטח.</p>
+  </div>
+  <ol class="xps">
+    <li><b>תחקור</b><span>מבינים את הצורך האמיתי</span></li>
+    <li><b>פתרון</b><span>בונים את המנה המתאימה</span></li>
+    <li><b>ביצוע</b><span>מלמדים ומלווים בשטח</span></li>
+    <li><b>יישום</b><span>הכלי נכנס לשגרה</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="contact"><div class="in give">
   <div class="gl">
     <h2 style="font-size:clamp(28px,3vw,40px);margin-bottom:6px">מה אני מביא אליכם</h2>
     <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd23f"/><circle cx="20" cy="16" r="5" fill="#135c3c"/><path d="M10 30c2-6 6-8 10-8s8 2 10 8" fill="#135c3c"/></svg>
